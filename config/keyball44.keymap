@@ -10,7 +10,7 @@
 //      Right:             N=SFT  E=CTRL  I=ALT  O=GUI
 //  • Bracket/symbol combos matching the Totem (horizontal adjacent-key pairs)
 //  • NUM, SYM, NAV, ADJ layers matching Totem structure
-//  • MOUSE layer (4) auto-activated by trackball, buttons on right home-row
+//  • MOUSE layer (4) auto-activated by trackball, click combos on right home-row
 //  • SCROLL (5) — hold from mouse-layer thumb for scroll-wheel trackball
 //  • SNIPE  (6) — hold from mouse-layer thumb for precision trackball
 //
@@ -146,6 +146,25 @@
         // Right — row 2
         combo_lt    { timeout-ms = <30>; key-positions = <31 32>; bindings = <&kp LT>;    layers = <COLEMAKDH>; };
         combo_gt    { timeout-ms = <30>; key-positions = <32 33>; bindings = <&kp GT>;    layers = <COLEMAKDH>; };
+
+        // ── Mouse clicks on the right home row (MOUSE / SCROLL / SNIPE) ──────
+        //
+        //   N+E → left click    E+I → right click    N+E+I → middle click
+        //
+        // ZMK only matches combos against the HIGHEST active layer, so these
+        // never collide with the base-layer N+E (*) / E+I (=) combos, and they
+        // must list SCROLL and SNIPE too so clicks keep working in those modes.
+        // The 3-key combo is not pre-empted: while N+E is held, ZMK keeps
+        // waiting (up to timeout-ms) because N+E+I is still a candidate, then
+        // fires the longest fully-pressed combo. 50 ms (vs 30 ms on base) gives
+        // a bit more slack to land three fingers; single-key delay doesn't
+        // matter while mousing. Combos run before hold-taps, so the homerow
+        // mods on N/E/I never see the keys when a combo fires; single presses
+        // still fall through to the normal HRM. Holding the combo holds the
+        // button, so click-and-drag works.
+        combo_mouse_lclk { timeout-ms = <50>; key-positions = <19 20>;    bindings = <&mkp LCLK>; layers = <MOUSE SCROLL SNIPE>; };
+        combo_mouse_rclk { timeout-ms = <50>; key-positions = <20 21>;    bindings = <&mkp RCLK>; layers = <MOUSE SCROLL SNIPE>; };
+        combo_mouse_mclk { timeout-ms = <50>; key-positions = <19 20 21>; bindings = <&mkp MCLK>; layers = <MOUSE SCROLL SNIPE>; };
     };
 
     keymap {
@@ -255,8 +274,9 @@
 // 4 — Mouse  (auto-activated by trackball via automouse-layer = <4>)
 //
 //  Trackball moves the cursor automatically when this layer is active.
-//  • Right home-row: LCLK / MCLK / RCLK for easy clicking without thumb strain
-//  • Right thumbs:   LCLK / RCLK for comfortable clicking while scrolling
+//  • Right home-row combos: N+E = LCLK, E+I = RCLK, N+E+I = MCLK
+//    (also active on SCROLL and SNIPE; see combos section)
+//  • Left outer thumbs: LCLK / RCLK (from base layer)
 //  • Left thumb 38:  hold for SNIPE mode (slow/precise — activates layer 6)
 //  • Right thumb 43: hold for SCROLL mode (scroll-wheel — activates layer 5)
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
