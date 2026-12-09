@@ -161,7 +161,7 @@
 //  ├──────┼──────┼──────┼──────┼──────┼──────┤         ├──────┼──────┼──────┼──────┼──────┼──────┤
 //  │ CTL  │  Z   │  X   │  C   │  D   │  V   │         │  K   │  H   │  ,   │  .   │  /   │SCRL/TAB │
 //  └──────┴──────┴──┬───┴──┬───┴──┬───┴──┬───┴──┬───┐  ├──┬───┴──┬───┴──────┴──────┴──────┴──────┘
-//                   │sGUI  │sALT  │ADJ/⌦│NUM/␣ │NAV/⏎│  │  ␣    │   ⌫│SYM/RSFT│
+//                   │lClk  │rClk  │ADJ/⌦│NUM/␣ │NAV/⏎│  │  ␣    │   ⌫│SYM/RSFT│
 //                   └──────┴──────┴──────┴──────┴─────┘  └──────┴──────┴──────┘
 //
 // CAPS = caps-word (auto-disables after the word; continues through _ and -)
@@ -172,7 +172,7 @@
 &kp ESC    &kp Q         &kp W         &kp F          &kp P          &kp B            &kp J          &kp L         &kp U         &kp Y         &kp SEMI    &kp BSPC
 &kp TAB    &hml LGUI A   &hml LALT R   &hml LCTRL S   &hml LSHFT T   &kp G            &kp M          &hmr RSHFT N  &hmr RCTRL E  &hmr RALT I   &hmr RGUI O &kp SQT
 &kp LCTRL &kp Z         &kp X         &kp C          &kp D          &kp V            &kp K          &kp H         &kp COMMA     &kp DOT       &kp FSLH    &lt SCROLL TAB
-&sk LGUI   &sk LALT      &lt ADJ DEL   &lt NUM SPACE  &lt NAV RET    &kp SPACE  &kp BSPC                                                   &lt SYM RSHFT 
+&mkp LCLK   &mkp RCLK      &lt ADJ DEL   &lt NUM SPACE  &lt NAV RET    &kp SPACE  &kp BSPC                                                   &lt SYM RSHFT 
             >;
         };
 
@@ -263,7 +263,7 @@
 //  ┌──────┬──────┬──────┬──────┬──────┬──────┐         ┌──────┬──────┬──────┬──────┬──────┬──────┐
 //  │      │      │      │      │      │      │         │      │      │      │      │      │      │
 //  ├──────┼──────┼──────┼──────┼──────┼──────┤         ├──────┼──────┼──────┼──────┼──────┼──────┤
-//  │      │      │      │      │      │      │         │ PGUP │ LCLK │ MCLK │ RCLK │      │      │
+//  │      │      │      │      │      │      │         │ PGUP │      │      │      │      │      │
 //  ├──────┼──────┼──────┼──────┼──────┼──────┤         ├──────┼──────┼──────┼──────┼──────┼──────┤
 //  │      │      │      │      │      │      │         │ PGDN │      │      │      │      │      │
 //  └──────┴──────┴──┬───┴──┬───┴──┬───┴──┬───┴──┬───┐  ├──────┬──────┬──────┴──────┴──────┴──────┴ 
@@ -273,7 +273,7 @@
             label = "MOUSE";
             bindings = <
 &trans     &trans        &trans        &trans         &trans         &trans           &trans         &trans        &trans        &trans        &trans       &trans
-&trans     &trans        &trans        &trans         &trans         &trans           &kp PG_UP      &mkp LCLK     &mkp MCLK     &mkp RCLK     &trans       &trans
+&trans     &trans        &trans        &trans         &trans         &trans           &kp PG_UP      &trans        &trans        &trans     n   &trans       &trans
 &trans     &trans        &trans        &trans         &trans         &trans           &kp PG_DN      &trans        &trans        &trans        &trans       &trans
 &trans     &trans        &mo SNIPE     &trans         &trans         &trans           &trans                                                 &mo SCROLL
             >;
