@@ -334,11 +334,19 @@
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 7 — Adj  (hold ADJ/⌦ thumb, or mo ADJ while SYM is held)
 //     Bluetooth profiles / system reset / function keys
+//
+// RESET and BOOTLD only act on the half the key is physically on (ZMK runs
+// them "source-local"). So each half gets its own pair, mirrored on the
+// outer columns:
+//   Left  half: RESET = top-left (0),  BOOTLD = left of A (12)
+//   Right half: RESET = top-right (11), BOOTLD = right of O (23)
+// Right half is the central (USB / trackball), so to flash it: hold ADJ/⌦
+// with the left thumb and tap the key right of O.
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 //  ┌──────┬──────┬──────┬──────┬──────┬──────┐         ┌──────┬──────┬──────┬──────┬──────┬──────┐
-//  │RESET │BT CLR│OUT TG│      │      │      │         │      │  F7  │  F8  │  F9  │  F12 │      │
+//  │RESET │BT CLR│OUT TG│      │      │      │         │      │  F7  │  F8  │  F9  │  F12 │RESET │
 //  ├──────┼──────┼──────┼──────┼──────┼──────┤         ├──────┼──────┼──────┼──────┼──────┼──────┤
-//  │BOOTLD│BT NXT│s-CTL │      │      │      │         │      │  F4  │  F5  │  F6  │  F11 │      │
+//  │BOOTLD│BT NXT│s-CTL │      │      │      │         │      │  F4  │  F5  │  F6  │  F11 │BOOTLD│
 //  ├──────┼──────┼──────┼──────┼──────┼──────┤         ├──────┼──────┼──────┼──────┼──────┼──────┤
 //  │      │BT PRV│      │      │      │      │         │      │  F1  │  F2  │  F3  │  F10 │      │
 //  └──────┴──────┴──┬───┴──┬───┴──┬───┴──┬───┴──┬───┐  ├──┬───┴──┬───┴──────┴──────┴──────┴──────┘
@@ -347,8 +355,8 @@
         adj_layer {
             label = "ADJ";
             bindings = <
-&sys_reset  &bt BT_CLR   &out OUT_TOG  &trans         &trans         &trans           &trans         &kp F7        &kp F8        &kp F9        &kp F12      &trans
-&bootloader &bt BT_NXT   &sk LCTRL     &trans         &trans         &trans           &trans         &kp F4        &kp F5        &kp F6        &kp F11      &trans
+&sys_reset  &bt BT_CLR   &out OUT_TOG  &trans         &trans         &trans           &trans         &kp F7        &kp F8        &kp F9        &kp F12      &sys_reset
+&bootloader &bt BT_NXT   &sk LCTRL     &trans         &trans         &trans           &trans         &kp F4        &kp F5        &kp F6        &kp F11      &bootloader
 &trans      &bt BT_PRV   &trans        &trans         &trans         &trans           &trans         &kp F1        &kp F2        &kp F3        &kp F10      &trans
 &trans      &trans        &trans        &trans         &trans         &trans           &trans                                                  &trans
             >;
