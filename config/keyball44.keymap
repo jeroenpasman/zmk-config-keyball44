@@ -273,7 +273,7 @@
             label = "MOUSE";
             bindings = <
 &trans     &trans        &trans        &trans         &trans         &trans           &trans         &trans        &trans        &trans        &trans       &trans
-&trans     &trans        &trans        &trans         &trans         &trans           &kp PG_UP      &trans        &trans        &trans     n   &trans       &trans
+&trans     &trans        &trans        &trans         &trans         &trans           &kp PG_UP      &trans        &trans        &trans        &trans       &trans
 &trans     &trans        &trans        &trans         &trans         &trans           &kp PG_DN      &trans        &trans        &trans        &trans       &trans
 &trans     &trans        &mo SNIPE     &trans         &trans         &trans           &trans                                                 &mo SCROLL
             >;
